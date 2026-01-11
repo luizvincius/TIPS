@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>TIPS PRO ANALYTICS</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #0f172a;
+    color: #e5e7eb;
+    padding: 20px;
+}
+.container {
+    max-width: 600px;
+    margin: auto;
+    background: #020617;
+    padding: 25px;
+    border-radius: 10px;
+}
+h1, h2 {
+    color: #38bdf8;
+}
+label {
+    display: block;
+    margin-top: 15px;
+}
+input, select, button {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border-radius: 5px;
+    border: none;
+}
+button {
+    background: #38bdf8;
+    color: #020617;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 20px;
+}
+.resultado {
+    margin-top: 30px;
+    background: #020617;
+    padding: 20px;
+    border-radius: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h1>TIPS PRO ANALYTICS</h1>
+<p>Diagnóstico automático de perfil e gestão de banca</p>
+
+<label>Valor da banca (R$)</label>
+<input type="number" id="banca">
+
+<label>Experiência</label>
+<select id="experiencia">
+    <option value="1">Iniciante</option>
+    <option value="2">Amador</option>
+    <option value="3">Intermediário</option>
+    <option value="4">Avançado</option>
+</select>
+
+<label>Comportamento após perdas</label>
+<select id="emocional">
+    <option value="1">Paro e analiso</option>
+    <option value="2">Continuo normal</option>
+    <option value="3">Aumento stake</option>
+</select>
+
+<label>Objetivo com apostas</label>
+<select id="objetivo">
+    <option value="1">Diversão</option>
+    <option value="2">Aprender</option>
+    <option value="3">Renda extra</option>
+    <option value="4">Profissionalizar</option>
+</select>
+
+<button onclick="gerarPerfil()">Gerar Diagnóstico</button>
+
+<div class="resultado" id="resultado"></div>
+</div>
+
+<script>
+function gerarPerfil() {
+
+    let banca = Number(document.getElementById("banca").value);
+    let experiencia = Number(document.getElementById("experiencia").value);
+    let emocional = Number(document.getElementById("emocional").value);
+    let objetivo = Number(document.getElementById("objetivo").value);
+
+    let score = experiencia + objetivo - emocional;
+
+    let perfil = "";
+    let stakePercent = 0;
+    let stopPercent = 0;
+    let alavancagem = "Não recomendada";
+
+    if (score <= 2) {
+        perfil = "Recreativo / Iniciante";
+        stakePercent = 0.5;
+        stopPercent = 3;
+    } else if (score <= 4) {
+        perfil = "Amador Estruturado";
+        stakePercent = 1.5;
+        stopPercent = 4;
+    } else if (score <= 6) {
+        perfil = "Intermediário Disciplinado";
+        stakePercent = 2;
+        stopPercent = 5;
+        alavancagem = "Permitida com regras";
+    } else {
+        perfil = "Avançado / Profissional";
+        stakePercent = 2.5;
+        stopPercent = 6;
+        alavancagem = "Permitida estrategicamente";
+    }
+
+    let stake = (banca * stakePercent / 100).toFixed(2);
+    let stop = (banca * stopPercent / 100).toFixed(2);
+    let meta = (stop / 2).toFixed(2);
+
+    document.getElementById("resultado").innerHTML = `
+        <h2>Resultado do Diagnóstico</h2>
+        <p><strong>Perfil:</strong> ${perfil}</p>
+        <p><strong>Banca:</strong> R$ ${banca.toFixed(2)}</p>
+        <p><strong>Stake por entrada:</strong> R$ ${stake}</p>
+        <p><strong>Stop diário:</strong> -R$ ${stop}</p>
+        <p><strong>Meta diária:</strong> +R$ ${meta}</p>
+        <p><strong>Alavancagem:</strong> ${alavancagem}</p>
+        <hr>
+        <p><strong>Recomendação:</strong><br>
+        Foque em gestão, controle emocional e consistência.  
+        Para evolução completa, entre no <strong>TIPS PRO CLUB</strong>.</p>
+    `;
+}
+</script>
+
+</body>
+</html>
